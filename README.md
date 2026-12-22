@@ -32,3 +32,8 @@ Xiaomi Local Copilot 以米家摄像机为视觉信息来源，以自研大模�
 ### [📲 Scrcpy Web](https://github.com/NetrisTV/ws-scrcpy) ![ingress](https://img.shields.io/badge/ingress-yes)
 
 随时随地显示并控制你的 Android 设备。
+
+
+### [📦 裹迹 GuoTrace](https://github.com/bilezhou/homeassistant-guotrace) ![ingress](https://img.shields.io/badge/ingress-yes)
+
+多账号快递聚合，支持菜鸟、淘宝、京东、拼多多、丰巢和小米快递，集中查看待取件、取件码与物流轨迹，并可接入 Home Assistant 侧边栏地图与取件提醒。

@@ -1,0 +1,27 @@
+name: 裹迹 GuoTrace
+slug: guotrace
+description: 多账号快递聚合（菜鸟/淘宝/京东/拼多多/丰巢/小米）与待取件、取件码查看
+version: "0.2.0"
+url: https://github.com/bilezhou/homeassistant-guotrace/tree/docker
+webui: https://[HOST]:[PORT:8443]/
+panel_icon: mdi:package-variant-closed
+panel_title: GuoTrace
+ingress: true
+ingress_port: 8099
+init: false
+startup: application
+arch:
+  - amd64
+  - aarch64
+ports:
+  8443/tcp: 18445
+ports_description:
+  8443/tcp: GuoTrace HTTPS 管理页面
+options:
+  admin_code: ""
+  interval: 30
+  bind_ip: ""
+schema:
+  admin_code: password?
+  interval: int(15,1440)
+  bind_ip: str?
