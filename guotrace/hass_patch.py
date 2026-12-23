@@ -67,12 +67,32 @@ new_api = """        origin = request.headers.get('Origin','')
 replace_once(p, old_api, new_api)
 
 replace_once(p,
-             "            result.set_cookie(COOKIE, token, httponly=True, secure=True, samesite='Strict',path='/')",
-             "            result.set_cookie(cookie, token, httponly=True, secure=not ingress, samesite='Strict',path='/')")
+             """    def attach(self, response, token, *, renew=False):
+        remaining = max(0, math.ceil(self.expires-time.monotonic()))
+        response.headers['X-GuoTrace-Remaining'] = str(remaining)
+        if renew:
+            response.set_cookie(COOKIE, token, httponly=True, secure=True, samesite='Strict',
+                                path='/', max_age=remaining if self.idle > 3600 else None)""",
+             """    def attach(self, response, token, *, renew=False, cookie=COOKIE, secure=True):
+        remaining = max(0, math.ceil(self.expires-time.monotonic()))
+        response.headers['X-GuoTrace-Remaining'] = str(remaining)
+        if renew:
+            response.set_cookie(cookie, token, httponly=True, secure=secure, samesite='Strict',
+                                path='/', max_age=remaining if self.idle > 3600 else None)""")
+replace_once(p, "session.attach(result, token, renew=True)",
+             "session.attach(result, token, renew=True, cookie=cookie, secure=not ingress)")
+replace_once(p, "session.attach(result, user, renew=active)",
+             "session.attach(result, user, renew=active, cookie=cookie, secure=not ingress)")
 replace_once(p, "        user = request.cookies.get(COOKIE,'')",
              "        user = request.cookies.get(cookie,'')")
 replace_once(p,
              "            result.set_cookie(COOKIE, '', max_age=0, httponly=True, secure=True, samesite='Strict',path='/')",
              "            result.set_cookie(cookie, '', max_age=0, httponly=True, secure=not ingress, samesite='Strict',path='/')")
+replace_once(p,
+             """    async def ha_download(request):
+        manager.session(request.cookies.get(COOKIE,''))""",
+             """    async def ha_download(request):
+        ingress = request.headers.get('X-GT-Ingress') == '1' and request.remote in ('127.0.0.1', '::1')
+        manager.session(request.cookies.get('gt_ingress_session' if ingress else COOKIE,''))""")
 
 print('GuoTrace ingress patches applied')

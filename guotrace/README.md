@@ -2,11 +2,11 @@
 
 [裹迹 GuoTrace](https://github.com/bilezhou/homeassistant-guotrace) 把多个账号的快递集中到一个页面，支持菜鸟、淘宝、京东、拼多多、丰巢和小米快递，可查看待取件、取件码和物流轨迹，并可接入 Home Assistant 做侧边栏地图与到站提醒。
 
-本加载项基于上游 `docker` 分支 `0.2.0` 打包，构建时从上游仓库下载源码，额外支持 Home Assistant ingress 面板，并在应用内加入兼容 ingress 的路径与 Cookie 处理。
+本加载项基于上游 `docker` 分支 `0.3.2` 打包，构建时从上游仓库下载源码，额外支持 Home Assistant ingress 面板，并在应用内加入兼容 ingress 的路径与 Cookie 处理。
 
 ## 配置
 
-- `admin_code`（可选）：网页管理访问码。留空时首次启动自动生成，并只在加载项日志中显示一次；遗失后在此填写新访问码并重启加载项即可覆盖。
+- `admin_code`（可选）：网页管理访问码。留空时首次启动自动生成，并只在加载项日志中显示一次；首次解锁时也可在网页里自行设置访问码，遗失后在此填写新访问码并重启加载项即可覆盖。
 - `interval`：定时同步间隔，单位分钟，默认 `30`，范围 `15–1440`。
 - `bind_ip`（可选）：Home Assistant 所在主机的局域网 IPv4 地址。使用 ingress 面板时可留空；如需直连 `https://<主机IP>:18445/` 或安装「裹迹 Docker」HA 连接器，请填写实际访问该主机的局域网 IP。
 
