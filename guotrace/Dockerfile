@@ -2,6 +2,7 @@ FROM docker.m.daocloud.io/library/python:3.11-slim-trixie
 
 ARG GITHUB_DOMAIN=ghrp.hacs.vip
 ARG GUOTRACE_REF=docker
+ARG GUOTRACE_VERSION=0.3.2
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     LANG=C.UTF-8 \
@@ -17,7 +18,8 @@ RUN sed -i -e "s|http://deb.debian.org|https://mirrors.ustc.edu.cn|g" /etc/apt/s
 
 WORKDIR /app
 
-RUN curl -fsSL "https://${GITHUB_DOMAIN}/bilezhou/homeassistant-guotrace/archive/refs/heads/${GUOTRACE_REF}.tar.gz" -o /tmp/guotrace.tar.gz && \
+RUN echo "GuoTrace upstream ${GUOTRACE_VERSION}" && \
+    curl -fsSL --retry 3 "https://${GITHUB_DOMAIN}/bilezhou/homeassistant-guotrace/archive/refs/heads/${GUOTRACE_REF}.tar.gz" -o /tmp/guotrace.tar.gz && \
     tar -xzf /tmp/guotrace.tar.gz --strip-components=1 -C /app && \
     rm -f /tmp/guotrace.tar.gz
 
