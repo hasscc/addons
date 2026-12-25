@@ -1,8 +1,8 @@
 # 裹迹 GuoTrace
 
-[裹迹 GuoTrace](https://github.com/bilezhou/homeassistant-guotrace) 把多个账号的快递集中到一个页面，支持菜鸟、淘宝、京东、拼多多、丰巢和小米快递，可查看待取件、取件码和物流轨迹，并可接入 Home Assistant 做侧边栏地图与到站提醒。
+[裹迹 GuoTrace](https://github.com/bilezhou/guotrace-docker) 把多个账号的快递集中到一个页面，支持菜鸟、淘宝、京东、拼多多、丰巢和小米快递，可查看待取件、取件码和物流轨迹，并可接入 Home Assistant 做侧边栏地图与到站提醒。
 
-本加载项基于上游 `docker` 分支 `0.3.2` 打包，构建时从上游仓库下载源码，额外支持 Home Assistant ingress 面板，并在应用内加入兼容 ingress 的路径与 Cookie 处理。
+本加载项基于上游 `guotrace-docker` `v0.4.1`（`docker/` 子目录）打包，构建时从上游仓库下载源码，额外支持 Home Assistant ingress 面板，并在应用内加入兼容 ingress 的路径与 Cookie 处理。
 
 ## 配置
 

@@ -1,8 +1,8 @@
 FROM docker.m.daocloud.io/library/python:3.11-slim-trixie
 
 ARG GITHUB_DOMAIN=ghrp.hacs.vip
-ARG GUOTRACE_REF=ed7adf8713c0e02771e54066344a0aa2ddeb207c
-ARG GUOTRACE_VERSION=0.3.2
+ARG GUOTRACE_REF=d8c71f81b0969dc7b377e7656174e76c5996a595
+ARG GUOTRACE_VERSION=0.4.1
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     LANG=C.UTF-8 \
@@ -19,9 +19,11 @@ RUN sed -i -e "s|http://deb.debian.org|https://mirrors.ustc.edu.cn|g" /etc/apt/s
 WORKDIR /app
 
 RUN echo "GuoTrace upstream ${GUOTRACE_VERSION}" && \
-    curl -fsSL --retry 3 "https://${GITHUB_DOMAIN}/bilezhou/homeassistant-guotrace/archive/${GUOTRACE_REF}.tar.gz" -o /tmp/guotrace.tar.gz && \
-    tar -xzf /tmp/guotrace.tar.gz --strip-components=1 -C /app && \
-    rm -f /tmp/guotrace.tar.gz
+    curl -fsSL --retry 3 "https://${GITHUB_DOMAIN}/bilezhou/guotrace-docker/archive/${GUOTRACE_REF}.tar.gz" -o /tmp/guotrace.tar.gz && \
+    mkdir -p /tmp/guotrace-src && \
+    tar -xzf /tmp/guotrace.tar.gz -C /tmp/guotrace-src && \
+    cp -a /tmp/guotrace-src/*/docker/. /app/ && \
+    rm -rf /tmp/guotrace-src /tmp/guotrace.tar.gz
 
 RUN python3 -c 'import json,sys;v=json.load(open("/app/bridge/custom_components/guotrace_bridge/manifest.json"))["version"];print("GuoTrace manifest",v);sys.exit(0 if v==sys.argv[1] else "version mismatch: "+v+" != "+sys.argv[1])' "${GUOTRACE_VERSION}"
 

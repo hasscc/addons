@@ -1,8 +1,8 @@
 name: 裹迹 GuoTrace
 slug: guotrace
 description: 多账号快递聚合（菜鸟/淘宝/京东/拼多多/丰巢/小米）与待取件、取件码查看
-version: "0.3.2"
-url: https://github.com/bilezhou/homeassistant-guotrace/tree/docker
+version: "0.4.1"
+url: https://github.com/bilezhou/guotrace-docker
 webui: https://[HOST]:[PORT:8443]/
 panel_icon: mdi:package-variant-closed
 panel_title: GuoTrace
